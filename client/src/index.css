@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body { @apply bg-ink text-gray-100 font-sans antialiased; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #1b4034; border-radius: 8px; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-ink-line bg-ink-card/90 shadow-lg shadow-black/20 backdrop-blur; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98]; }
+  .btn-primary { @apply btn bg-gradient-to-r from-brand to-brand-deep text-white hover:shadow-glow hover:brightness-110; }
+  .btn-ghost { @apply btn border border-ink-line bg-white/5 text-gray-200 hover:border-brand/60 hover:bg-white/10; }
+  .btn-danger { @apply btn bg-red-600/90 text-white hover:bg-red-500; }
+  .input { @apply w-full rounded-xl border border-ink-line bg-ink/80 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30; }
+  .label { @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-gray-400; }
+  .chip { @apply inline-flex items-center rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 text-xs font-medium text-brand-mint; }
+}
+
+/* Campus photo with dark-green overlay. Layers below the photo still render if /campus.jpg is absent. */
+.campus-bg {
+  background-image:
+    linear-gradient(180deg, rgba(4, 40, 31, 0.78), rgba(7, 27, 22, 0.94)),
+    url('/campus.jpg'),
+    radial-gradient(circle at 20% 10%, #047857 0%, #071B16 60%);
+  background-size: cover;
+  background-position: center;
+}
+.glow-text { text-shadow: 0 0 30px rgba(16, 185, 129, 0.45); }
+
+.bg-grid {
+  background-image:
+    radial-gradient(ellipse 60% 40% at 50% -10%, rgba(16, 185, 129, 0.18), transparent 70%),
+    linear-gradient(rgba(110, 231, 183, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110, 231, 183, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+}

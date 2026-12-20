@@ -1,0 +1,3 @@
+Save an authentic IUBAT campus photograph in this folder as:  campus.jpg
+It is shown behind the landing page under a dark-green overlay.
+Until then, a green gradient is used instead.
